@@ -214,6 +214,59 @@
     .news-list li{ gap:0.05rem; padding:0.35rem 0; }
     .honor-list li{ gap:0.05rem; }
   }
+  /* ---------- Contrast pass: darker text, deeper colours, clearer edges ---------- */
+  :root{
+    --ink:#10151b; --ink-soft:#2f3641; --ink-faint:#555d6b;
+    --accent:#173F66; --teal:#0A6470; --line:#c9d2dc;
+    --navy-soft:#DCE8F4; --teal-soft:#D2EEF0;
+  }
+  body{ background:#fff; color:var(--ink); }
+  .topbar::after{ background:var(--accent); }
+  h2{ border-bottom-color:var(--line); }
+  h2::after{ background:var(--accent); }
+  .hero h1, .brand, .entry-head h3, .pub-title{ color:var(--accent); }
+  .tag{ background:var(--navy-soft); color:#133A5E; }
+  .tag:nth-child(even){ background:var(--teal-soft); color:#064E57; }
+  .news-date, .honor-year, .entry-date{ color:var(--teal); }
+  .pub-status{ background:var(--teal-soft); color:#064E57; }
+  .pub:first-of-type .pub-status, .new-badge{ background:#FFE6E1; color:#A8321F; }
+  .news-box{ border-color:var(--line); }
+  .news-list li{ border-bottom-color:var(--line); }
+  .tabs button{ color:var(--ink-soft); }
+  .tabs button[aria-selected="true"]{ background:var(--accent); color:#fff; }
+  .tabs button:hover{ color:var(--accent); }
+  .jump-row button{ color:var(--accent); }
+  .skill-label{ color:var(--accent); }
+  .contact-box{ background:var(--navy-soft); }
+  a, .btn{ color:var(--accent); }
+  .pub .btn{ border-color:var(--accent); }
+  .entry, .pub, .edu-item{ border-left-color:#9fb6cc; }
+  .entry:nth-child(even){ border-left-color:#8cc3c9; }
+  /* ---------- Soft academic theme: white page, muted blue + muted teal ---------- */
+  :root{
+    --ink:#1c2430; --ink-soft:#394454; --ink-faint:#5b6676;
+    --accent:#2B5F8A; --teal:#2F6E79; --line:#d6dee7;
+    --navy-soft:#E9F0F7; --teal-soft:#E6F1F2;
+  }
+  body{ background:#fff; color:var(--ink); }
+  .topbar::after{ content:""; display:block; height:2px; background:var(--accent); opacity:0.85; }
+  .brand{ color:var(--ink); }
+  .hero h1{ color:var(--ink); }
+  .entry-head h3, .pub-title{ color:var(--accent); }
+  .tabs button[aria-selected="true"]{ background:var(--navy-soft); color:var(--accent); font-weight:600; }
+  .tabs button:hover{ background:var(--paper); color:var(--accent); }
+  h2::after{ background:var(--teal); width:44px; }
+  .tag{ background:var(--navy-soft); color:#234E73; }
+  .tag:nth-child(even){ background:var(--teal-soft); color:#24606A; }
+  .news-date, .honor-year, .entry-date{ color:var(--teal); }
+  .pub-status{ background:var(--teal-soft); color:#24606A; }
+  .pub:first-of-type .pub-status, .new-badge{ background:#F8E9E4; color:#9A4333; }
+  .entry, .pub, .edu-item{ border-left:3px solid #c3d4e4; }
+  .entry:nth-child(even){ border-left-color:#bcd7db; }
+  .skill-label{ color:var(--accent); }
+  .jump-row button{ background:var(--navy-soft); color:var(--accent); }
+  .contact-box{ background:var(--navy-soft); }
+  .entry li::marker, .cert-list li::marker{ color:var(--teal); }
 </style>
 </head>
 <body>
@@ -278,7 +331,7 @@
             <a class="btn coral" href="https://github.com/Anishamohapatra6" target="_blank" rel="noopener">GitHub</a>
             <a class="btn" href="https://scholar.google.com/citations?user=YCLjNKQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
             <a class="btn" href="ORCID_URL_HERE" target="_blank" rel="noopener">ORCID</a>
-            <a class="btn" href="https://drive.google.com/file/d/1B8AfXby_JpSmaMWdFxG54xUKVpHoVqk8/view?usp=sharing" target="_blank" rel="noopener">CV (PDF)</a>
+            <a class="btn" href="https://drive.google.com/file/d/1Q543Lmm98hRbZMc6AR31wTfy4EZcZ37Z/view?usp=sharing" target="_blank" rel="noopener">CV (PDF)</a>
           </div>
         </div>
 
@@ -335,7 +388,7 @@
       <div class="pub">
         <div class="pub-title">Vertiport Location Optimisation for Urban Air Mobility under Time-Varying Traffic and Passenger Behavior</div>
         <div class="pub-authors">Prasanna Ramamurthy, <strong>Anisha Mohapatra</strong>, Rudrashis Majumder, Suresh Sundaram, M. Sethumadhavan, Adishesha CS</div>
-        <div class="pub-venue"><span class="pub-status">Accepted and presented</span><em>IEEE Space, Aerospace and Defense Conference</em>, 2026</div>
+        <div class="pub-venue"><span class="pub-status">Accepted and presented</span><em>IEEE Space, Aerospace and Defense Conference</em>, 2026, to appear</div>
       </div>
     </section>
 
@@ -366,12 +419,11 @@
         </ul>
         <div class="tag-row"><span class="tag">Robot Learning</span><span class="tag t2">Manipulation</span></div>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
             <h3>Research Project Associate</h3>
-            <div class="entry-org">AI &amp; Robotics Lab, Indian Institute of Science, Bangalore &middot; <em>advised by Prof. Suresh Sundaram</em></div>
+            <div class="entry-org">Artificial Intelligence and Robotics Lab, Indian Institute of Science Bangalore, India &middot; <em>under supervision of Prof. Suresh Sundaram, IISc</em></div>
           </div>
           <div class="entry-date">May 2025 &ndash; May 2026</div>
         </div>
@@ -383,20 +435,19 @@
         </ul>
         <div class="tag-row"><span class="tag">Python</span><span class="tag t2">Gurobi</span><span class="tag t3">MILP/ILP</span><span class="tag">ROS2</span><span class="tag t2">Gazebo</span></div>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
             <h3>Assistant Engineering Manager</h3>
-            <div class="entry-org">ITC Limited &middot; Pan-India</div>
+            <div class="entry-org">ITC Limited | Pan-India</div>
           </div>
           <div class="entry-date">Jul 2024 &ndash; Apr 2025</div>
         </div>
         <ul>
-          <li>Automated the finger-snacks line at ITC Pudukkottai: replaced manual blender discharge with servo control and automated extruder feed using ultrasonic sensing and PLC logic.</li>
-          <li>Built a computer-vision sheet-tracking system to catch misalignment on the packaging line, reducing scrap.</li>
-          <li>Combined changes lifted OEE by 5%, cut unplanned downtime by 45%, and raised process efficiency by 25%.</li>
-          <li>Mapped the P&amp;ID of the ICML Panchla plant and led a water-conservation retrofit saving ~52 KLD of fresh water.</li>
+          <li>Led end-to-end automation of the finger-snacks line at ITC Pudukkottai, replacing manual blender discharge with a servo-controlled system and automating extruder meal feed using ultrasonic sensing and PLC logic.</li>
+          <li>Built a computer-vision-based sheet-tracking system for the advanced extruder, detecting misalignment and reducing product scrap on the packaging line.</li>
+          <li>Achieved a 5% improvement in OEE, a 45% reduction in unplanned downtime, and a 25% increase in process efficiency across the production line through these automation changes.</li>
+          <li>Conducted a water-balance study and P&amp;ID mapping of the ICML Panchla plant and led the revamping of recirculation and reuse loops, saving ~52 KLD of fresh water.</li>
         </ul>
         <div class="tag-row"><span class="tag">Industry 4.0</span><span class="tag t2">SCADA</span><span class="tag t3">PLC</span><span class="tag">Computer Vision</span></div>
       </div>
@@ -407,39 +458,44 @@
         <div class="entry-head">
           <div>
             <h3>Robotics Research Intern</h3>
-            <div class="entry-org">AI &amp; Mechatronics Lab, IIT Bhubaneswar</div>
+            <div class="entry-org">Artificial Intelligence and Mechatronics Lab, Indian Institute of Technology Bhubaneswar, India &middot; <em>under supervision of Prof. Pandu Ranga V, IITBBS</em></div>
           </div>
           <div class="entry-date">Dec 2023 &ndash; Jan 2024</div>
         </div>
         <ul>
-          <li>Modeled a 4-DOF upper-limb exoskeleton in MATLAB/Simscape and planned biomechanically-constrained trajectories for industrial use.</li>
+          <li>Developed a mathematical model for an Upper Limb Exoskeleton (4 DOF) using MATLAB and Simscape for kinematic and dynamic analysis of the system.</li>
+          <li>Planned and simulated the trajectory of upper limb motion with biomechanical constraints, optimizing the exoskeleton&rsquo;s path for industrial applications.</li>
         </ul>
+        <div class="tag-row"><span class="tag">MATLAB</span><span class="tag t2">Simscape</span><span class="tag t3">Exoskeleton</span><span class="tag">Trajectory Planning</span></div>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
-            <h3>R&amp;D Intern</h3>
-            <div class="entry-org">Bajaj Auto Ltd, Pune</div>
+            <h3>Octane Summer Research &amp; Development Intern</h3>
+            <div class="entry-org">Bajaj Auto Ltd Research &amp; Development, Pune, India &middot; <em>Ashish Tiwari, VP R&amp;D</em></div>
           </div>
           <div class="entry-date">May &ndash; Jul 2023</div>
         </div>
         <ul>
-          <li>Built a Python model of a particle impact damper and tuned geometric parameters for nearly 10% better vibration attenuation.</li>
+          <li>Developed a Python-based mathematical model for a Particle Impact Damper (PID) capturing vibrational dynamics, damping factors, and the interactions between particles and different damping surfaces.</li>
+          <li>Analyzed the effects of geometrical and system parameters on PID performance, identifying key factors influencing damping efficiency and optimizing the design to reduce vibration by nearly 10%.</li>
         </ul>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag t2">Mathematical Modeling</span><span class="tag t3">Vibration Analysis</span></div>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
             <h3>eYSIP Research Intern</h3>
-            <div class="entry-org">e-Yantra Lab, IIT Bombay &middot; Remote</div>
+            <div class="entry-org">eYantra Lab, Indian Institute of Technology Bombay | Remote, India &middot; <em>under guidance of Prof. Kavi Arya, IITB</em></div>
           </div>
           <div class="entry-date">May &ndash; Jun 2022</div>
         </div>
         <ul>
-          <li>Designed laser-cut ventilation assemblies in SolidWorks/AutoCAD and ran CFD airflow studies in ANSYS/OpenFOAM for COVID-ward safety.</li>
+          <li>Designed parametric, laser-cuttable ventilation assemblies in SolidWorks and AutoCAD for rapid iteration and manufacturability.</li>
+          <li>Performed CFD airflow analysis in ANSYS and OpenFOAM, with sizing calculations in Duct Sizer, comparing three types of ventilation systems for airflow distribution and safety in a closed space.</li>
+          <li>Reviewed literature on ventilation strategies across healthcare and industrial settings to propose an effective and safe ventilation system for COVID hospital wards.</li>
         </ul>
+        <div class="tag-row"><span class="tag">SolidWorks</span><span class="tag t2">AutoCAD</span><span class="tag t3">ANSYS</span><span class="tag">OpenFOAM</span><span class="tag t2">Duct Sizer</span></div>
       </div>
     </section>
 
@@ -450,46 +506,45 @@
       <div class="entry">
         <div class="entry-head">
           <div>
-            <h3>Dynamics of an Autonomous Underwater Vehicle Under Ocean Currents</h3>
-            <div class="entry-org">Undergraduate thesis, NIT Rourkela &middot; <em>advised by Prof. Hara Prasad Roy</em></div>
+            <h3>Dynamics of Autonomous Underwater Vehicle (AUV) considering water currents</h3>
+            <div class="entry-org">Undergraduate thesis, National Institute of Technology Rourkela &middot; <em>under supervision of Prof. Hara Prasad Roy</em></div>
           </div>
           <div class="entry-date">Aug 2023 &ndash; May 2024</div>
         </div>
         <ul>
-          <li>Derived a nonlinear 6-DOF AUV model (body&ndash;earth frame transforms, Euler-angle kinematics, Newton&ndash;Euler dynamics) with hydrodynamic and current terms.</li>
-          <li>Implemented the model in MATLAB/Simulink with added mass, drag, buoyancy, and actuator dynamics.</li>
-          <li>Found that a 1.2 m/s current significantly increases lateral path deviation and depth error compared to still water, under identical thruster inputs.</li>
+          <li>Derived a nonlinear 6-DOF AUV model using body&ndash;earth frame transformations, Euler-angle kinematics, and Newton&ndash;Euler dynamics, with hydrodynamic and current terms written in matrix form.</li>
+          <li>Implemented the model in MATLAB/Simulink with added mass, drag, buoyancy, and actuator dynamics, simulating realistic AUV motion.</li>
+          <li>Studied the AUV&rsquo;s sensors, onboard systems, and thruster configuration, aligning model states and inputs with a realistic navigation and control architecture.</li>
+          <li>Analyzed the impact of ocean currents (v = 1.2 m/s) on AUV navigation and control, showing significant increases in lateral path deviation and depth error relative to still-water conditions under identical thruster inputs.</li>
         </ul>
         <div class="tag-row"><span class="tag">MATLAB</span><span class="tag t2">Simulink</span><span class="tag t3">Hydrodynamics</span></div>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
-            <h3>Hybrid Drivetrain Design &amp; Analysis</h3>
+            <h3>Hybrid Drivetrain Design and Analysis</h3>
             <div class="entry-org">Team BlueStreak, NIT Rourkela</div>
           </div>
-          <div class="entry-date">2022 &ndash; 2023</div>
+          <div class="entry-date">Jan 2022 &ndash; Apr 2023</div>
         </div>
         <ul>
-          <li>Designed and manufactured a hybrid drivetrain for a tadpole trike, validating the crankset and cassette in ANSYS Structural.</li>
-          <li>Built a MATLAB/Simulink powertrain model for drive-cycle energy analysis, battery sizing, and SOC estimation.</li>
-          <li>Designed a microcontroller-based electric-assist system for a recumbent bike with automatic throttle control.</li>
+          <li>Designed and manufactured a hybrid drivetrain for a tadpole trike, analyzing gear ratios, a 46-tooth crankset, and a 7-speed cassette in Ansys Structural to ensure performance and durability under extreme loads.</li>
+          <li>Designed a microcontroller-based electric-assist drivetrain for a mid-racer recumbent bike, integrating a 250 W, 36 V hub motor, DC&ndash;DC converter, cadence sensor, and relay-based logic for automatic throttle control.</li>
+          <li>Developed a MATLAB/Simulink powertrain model for drive-cycle energy and power analysis, battery sizing, and SOC modeling.</li>
         </ul>
         <div class="tag-row"><span class="tag">ANSYS</span><span class="tag t2">Simulink</span><span class="tag t3">EV Modeling</span></div>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
-            <h3>Autonomous Navigation &amp; Manipulation of AgriBot</h3>
-            <div class="entry-org">e-Yantra Robotics Challenge, IIT Bombay &middot; Team AB1214 <em>(led)</em></div>
+            <h3>Autonomous navigation, manipulation and control of AgriBot</h3>
+            <div class="entry-org">eYantra Robotics Challenge, IIT Bombay &middot; Team AB1214 <em>(led)</em></div>
           </div>
-          <div class="entry-date">2021 &ndash; 2022</div>
+          <div class="entry-date">Nov 2021 &ndash; Mar 2022</div>
         </div>
         <ul>
-          <li>Built ROS1 software stacks for navigation, control, and UR5 manipulation on the IIT Bombay greenhouse robot.</li>
-          <li>Integrated OpenCV perception and a teleoperation setup for remote task execution.</li>
+          <li>Built ROS1-based software stacks for control, navigation, and UR5 manipulation, with Gazebo simulations and OpenCV-based perception, on the IITB greenhouse agricultural robot (Agribot).</li>
+          <li>Operated and monitored the Agribot hardware remotely using a teleoperation setup, enabling real-time control, task execution, and performance tracking during greenhouse operations.</li>
           <li>Led the team to International 2nd Runner-up in the Agribot theme.</li>
         </ul>
         <div class="tag-row"><span class="tag">ROS</span><span class="tag t2">OpenCV</span><span class="tag t3">Manipulation</span></div>
@@ -528,7 +583,7 @@
 
       <div class="edu-item alt">
         <h3>National Institute of Technology Rourkela</h3>
-        <div class="edu-degree">Bachelor of Technology in Mechanical Engineering &middot; CGPA 3.63/4.00</div>
+        <div class="edu-degree">Bachelor of Technology in Mechanical Engineering &middot; GPA 3.63/4.00</div>
         <div class="edu-detail">Dec 2020 &ndash; Jun 2024</div>
         <div class="edu-detail">B.Tech thesis: <em>Dynamics of Autonomous Underwater Vehicle (AUV) Considering Water Currents</em></div>
       </div>
@@ -545,15 +600,16 @@
     <!-- HONORS -->
     <section id="honors">
       <h2>Honors &amp; Awards</h2>
+
       <ul class="honor-list">
-        <li><span>2nd Runners-up &amp; Campus Winner among 1,500+ teams for an EV battery algorithm at the Ohm Challenge, Bajaj Auto Technology Limited</span><span class="honor-year">Apr 2024</span></li>
-        <li><span>Semi-finalist, POC round qualifier at the 6th Techgium Competition (L&amp;T Technology Services) for an active torque-vectoring system using predictive error-based control</span><span class="honor-year">Apr 2023</span></li>
-        <li><span>Winner, G20 Elocution Competition, NIT Rourkela &amp; Eastern Zone G20 Committee, for a speech on achieving global sustainability goals</span><span class="honor-year">Apr 2023</span></li>
-        <li><span>National Runners-up, ASME Hybrid Human Powered Vehicle Challenge (EFx 2023), Critical Design Report presentation, Team BlueStreak 10.0</span><span class="honor-year">Mar 2023</span></li>
-        <li><span>National Runners-up among 100+ teams at DecodEV (WUElev8, IIITD &amp; TelioEV) for a smart AI-based thermal-management system to reduce EV fires</span><span class="honor-year">Sep 2022</span></li>
-        <li><span>Semi-finalist, national-level Flipkart Grid warehouse robotics competition, for multi-agent warehouse planning robots</span><span class="honor-year">Aug 2022</span></li>
-        <li><span>World rank 2nd (CDR Presentation) &amp; World rank 3rd (Innovation Challenge) at ASME eHPVC, Team BlueStreak 9.0</span><span class="honor-year">Mar 2022</span></li>
-        <li><span>International 2nd Runners-up, Agribot theme, e-Yantra Robotics Competition (IIT Bombay &amp; MHRD), as team lead, Team AB1214</span><span class="honor-year">Mar 2022</span></li>
+        <li><span>Team QO9D ranked 2nd Runners-Up and Campus Winner among 1500+ teams nationwide for an EV battery algorithm at the Ohm Challenge, Bajaj Auto Technology Limited.</span><span class="honor-year">Apr 2024</span></li>
+        <li><span>Semi-Finalist, POC round qualifier at 6th Techgium Competition by L&amp;T Technology Services for an &ldquo;Active torque vectoring system using predictive error-based control system&rdquo;.</span><span class="honor-year">Apr 2023</span></li>
+        <li><span>Winner at G20 Elocution Competition organized by NIT Rourkela and the Eastern Zone G20 Committee.</span><span class="honor-year">Apr 2023</span></li>
+        <li><span>Team BlueStreak 10.0 secured National Runners-up at the ASME Hybrid Human Powered Vehicle Challenge (EFx 2023) for the Critical Design Report (CDR) Presentation.</span><span class="honor-year">Mar 2023</span></li>
+        <li><span>National Runners Up among 100+ teams at DecodEV hackathon organized by WUElev8, IIITD and TelioEV, on the theme Smart AI-based Thermal Management System for reducing EV fires.</span><span class="honor-year">Sep 2022</span></li>
+        <li><span>Semi-Finalist at National-level Flipkart Grid warehouse Robotics Competition designing multi-agent robotics warehouse planning robots.</span><span class="honor-year">Aug 2022</span></li>
+        <li><span>Team BlueStreak 9.0 secured World rank 2nd in CDR Presentation &amp; World rank 3rd in Innovation Challenge at eHPVC organized by American Society of Mechanical Engineers (ASME).</span><span class="honor-year">Mar 2022</span></li>
+        <li><span>Team AB1214 (under my leadership) secured International 2nd Runners-up in the Agribot theme at the e-Yantra Robotics Competition, conducted by IIT Bombay and MHRD.</span><span class="honor-year">Mar 2022</span></li>
       </ul>
     </section>
 
@@ -578,7 +634,7 @@
       <div class="skill-group">
         <div class="skill-label">CAD and Analysis</div>
         <div class="chip-row">
-          <span class="chip">SolidWorks</span><span class="chip t2">AutoCAD</span><span class="chip t3">Ansys</span><span class="chip">Duct Sizer</span>
+          <span class="chip">SolidWorks</span><span class="chip t2">AutoCAD</span><span class="chip t3">Finite Element Analysis (FEA)</span><span class="chip">Ansys</span><span class="chip t2">OpenFOAM</span><span class="chip t3">Duct Sizer</span>
         </div>
       </div>
 
@@ -614,35 +670,33 @@
           <li>Introduced 100+ elementary school students to robotics through simple explanations of how robots work.</li>
         </ul>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
             <h3>Vice President</h3>
-            <div class="entry-org">American Society of Mechanical Engineers (ASME), NIT Rourkela Chapter</div>
+            <div class="entry-org">American Society of Mechanical Engineers (ASME) NIT Rourkela Chapter</div>
           </div>
           <div class="entry-date">May 2022 &ndash; Apr 2023</div>
         </div>
         <ul>
-          <li>Led a team of 50+ students from interdisciplinary branches and organized two national-level events.</li>
-          <li>Chapter received the ASME India Outstanding Community Engagement Award during my tenure.</li>
+          <li>Led 50+ students from interdisciplinary branches toward the growth of the club, organizing two national-level events.</li>
+          <li>During the tenure, ASME NITR was awarded the ASME India Outstanding Community Engagement Award.</li>
         </ul>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
             <h3>Student Mentor</h3>
-            <div class="entry-org">Institute Counselling Services, NIT Rourkela</div>
+            <div class="entry-org">Institute Counselling Services NIT Rourkela</div>
           </div>
           <div class="entry-date">Aug 2022 &ndash; Jul 2023</div>
         </div>
         <ul>
-          <li>Mentored around 10 first-year students on course choices, study strategies, and adapting to the academic workload.</li>
-          <li>Supported mentees with well-being and socio-cultural adjustment, connecting them to professional support resources when needed.</li>
+          <li>Mentored first-year students through the Institute Counselling Services, guiding them on course choices, study strategies, and adapting to the academic workload.</li>
+          <li>Supported 10+ mentees with well-being and socio-cultural adjustment, connecting them to professional support resources when needed.</li>
+          <li>Mentored around 10 freshman students for one year by organizing study resources and conducting regular office hours to clarify academic doubts.</li>
         </ul>
       </div>
-
       <div class="entry">
         <div class="entry-head">
           <div>
