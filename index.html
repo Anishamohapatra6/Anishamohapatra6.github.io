@@ -4,708 +4,765 @@
 <meta charset="UTF-8" />
 <title>Anisha Mohapatra</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Anisha Mohapatra — MS student in Robotics, University of Michigan. Robotics, optimization, and controls for aerial and underwater systems." />
+<meta name="theme-color" content="#ffffff" />
+<meta name="description" content="Anisha Mohapatra, MS student in Robotics at the University of Michigan. Robotics, optimization, and controls for aerial, underwater, and manipulation systems." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#ffffff;
-    --paper:#F5F6F8;
-    --ink:#161A21;
-    --ink-soft:#4B5563;
-    --ink-faint:#8891A0;
-    --line:#E2E5EA;
     --accent:#1F4E79;
-    --accent-soft:#EAF1F8;
-    --serif: 'Newsreader', Georgia, serif;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-    --maxw: 700px;
+    --ink:#1b1f24;
+    --ink-soft:#4a5260;
+    --ink-faint:#7a8290;
+    --line:#e4e7eb;
+    --paper:#f6f7f9;
+    --serif:'Newsreader', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    --maxw:820px;
   }
-
   *{ box-sizing:border-box; }
-
   html{ scroll-behavior:smooth; }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-    *{ animation:none !important; transition:none !important; }
-  }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ animation:none !important; transition:none !important; } }
 
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:16px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{ margin:0; background:#fff; color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{ color:var(--accent); text-decoration:none; }
+  a:hover{ text-decoration:underline; text-underline-offset:2px; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 
-  a{ color:var(--accent); text-decoration-color:rgba(31,78,121,0.35); text-underline-offset:2px; }
-  a:hover{ text-decoration-color:var(--accent); }
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:2px; }
+  /* ---------- Top bar ---------- */
+  .topbar{ position:sticky; top:0; z-index:20; background:rgba(255,255,255,0.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .topbar-inner{ max-width:var(--maxw); margin:0 auto; padding:0.85rem 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.4rem 1.5rem; }
+  .brand{ font-family:var(--serif); font-weight:600; font-size:1.15rem; color:var(--ink); }
+  .brand:hover{ text-decoration:none; }
+  .tabs{ display:flex; gap:1.5rem; flex-wrap:wrap; }
+  .tabs button{ font:inherit; font-size:0.92rem; color:var(--ink-soft); background:none; border:0; border-bottom:2px solid transparent; padding:0.2rem 0; cursor:pointer; transition:color .15s, border-color .15s; }
+  .tabs button:hover{ color:var(--ink); }
+  .tabs button[aria-selected="true"]{ color:var(--accent); border-bottom-color:var(--accent); font-weight:500; }
 
-  /* ---------- Nav ---------- */
-  .nav{
-    position:sticky; top:0; z-index:10;
-    background:rgba(255,255,255,0.92);
-    backdrop-filter:saturate(180%) blur(6px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding:0.85rem 1.5rem;
-    display:flex;
-    flex-wrap:wrap;
-    gap:0.3rem 1.15rem;
-    font-size:0.86rem;
-  }
-  .nav-inner a{
-    color:var(--ink-soft);
-    text-decoration:none;
-    white-space:nowrap;
-  }
-  .nav-inner a.active{ color:var(--accent); font-weight:500; }
-  .nav-inner a:hover{ color:var(--ink); }
+  main{ max-width:var(--maxw); margin:0 auto; padding:0 1.5rem 3rem; }
+  .panel{ display:none; padding-top:2.5rem; }
+  .panel.active{ display:block; }
+  section{ margin-bottom:2.8rem; scroll-margin-top:4.5rem; }
 
-  main{ max-width:var(--maxw); margin:0 auto; padding:0 1.5rem 5rem; }
+  h2{ font-family:var(--serif); font-weight:600; font-size:1.5rem; margin:0 0 1rem; padding-bottom:0.35rem; border-bottom:1px solid var(--line); color:var(--ink); }
+  h3{ font-family:var(--sans); font-weight:600; font-size:1rem; line-height:1.4; margin:0; color:var(--ink); }
+  p{ margin:0 0 1rem; }
 
-  section{ padding-top:3.4rem; scroll-margin-top:3.5rem; }
-  section:first-of-type{ padding-top:2.6rem; }
+  /* ---------- Hero ---------- */
+  .hero{ display:flex; flex-direction:row-reverse; gap:2.2rem; align-items:flex-start; }
+  .hero-text{ flex:1; min-width:0; }
+  .hero h1{ font-family:var(--serif); font-weight:600; font-size:2.2rem; line-height:1.15; margin:0 0 0.2rem; color:var(--ink); }
+  .role-line{ color:var(--ink-soft); margin-bottom:1.2rem; }
+  .lede{ color:var(--ink); }
+  .portrait{ flex:0 0 190px; }
+  .portrait .ring{ width:190px; height:190px; }
+  .portrait img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:8px; background:var(--paper); }
 
-  h2{
-    display:inline-block;
-    font-family:var(--serif);
-    font-weight:600;
-    font-size:1.5rem;
-    margin:0 0 1.35rem;
-    padding-bottom:0.3rem;
-    color:var(--ink);
-    border-bottom:2px solid var(--accent);
-  }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.2rem 0 1.1rem; }
+  .tag{ font-family:var(--sans); font-size:0.78rem; padding:0.12rem 0.6rem; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); }
+  .tag.t2, .tag.t3{ }
 
-  h3{
-    font-family:var(--serif);
-    font-weight:600;
-    font-size:1.12rem;
-    margin:0;
-    line-height:1.35;
-  }
-
-  p{ margin:0 0 1rem; color:var(--ink); }
-  .lede{ color:var(--ink-soft); }
-
-  /* ---------- Header / About ---------- */
-  .header{
-    padding-top:3.4rem;
-    display:flex;
-    gap:1.75rem;
-    align-items:flex-start;
-  }
-  .header-text{ flex:1; min-width:0; }
-  .header-text h1{
-    font-family:var(--serif);
-    font-weight:600;
-    font-size:2.15rem;
-    margin:0 0 0.15rem;
-    letter-spacing:-0.01em;
-    color:var(--accent);
-  }
-  .role-line{
-    font-size:1.02rem;
-    color:var(--ink-soft);
-    margin-bottom:1.1rem;
-  }
-  .portrait{ flex:0 0 124px; }
-  .portrait img{
-    width:124px; height:124px;
-    object-fit:cover;
-    border-radius:50%;
-    border:3px solid var(--accent-soft);
-    display:block;
-  }
-  .links-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:0.3rem 1rem;
-    font-size:0.92rem;
-    margin-top:0.4rem;
-  }
-  .links-row a{ text-decoration:none; }
-  .links-row a::after{ content:"↗"; font-size:0.7em; margin-left:0.15em; opacity:0.55; }
-  .links-row a[href^="mailto"]::after{ content:""; margin:0; }
+  .links-row{ display:flex; flex-wrap:wrap; gap:0.35rem 1.1rem; margin-top:0.3rem; }
+  .btn{ font-size:0.92rem; color:var(--accent); background:none; border:0; padding:0; border-radius:0; display:inline; }
+  .btn:hover{ text-decoration:underline; transform:none; box-shadow:none; }
+  .btn.primary, .btn.teal, .btn.coral{ background:none; color:var(--accent); }
+  .btn[target="_blank"]::after{ content:"\2197"; font-size:0.75em; opacity:0.6; margin-left:0.15em; }
+  .btn[href^="mailto"]::after{ content:""; }
+  .hero .links-row .btn{ font-size:0.92rem; }
 
   /* ---------- News ---------- */
   .news-list{ list-style:none; margin:0; padding:0; }
-  .news-list li{
-    display:flex;
-    gap:1rem;
-    padding:0.55rem 0;
-    border-top:1px solid var(--line);
-    font-size:0.94rem;
-  }
-  .news-list li:last-child{ border-bottom:1px solid var(--line); }
-  .news-date{
-    flex:0 0 5.6rem;
-    font-family:var(--mono);
-    font-size:0.76rem;
-    color:var(--ink-faint);
-    padding-top:0.15rem;
-  }
-
-  /* ---------- Entries (experience / projects / leadership) ---------- */
-  .entry{ margin-bottom:1.9rem; }
-  .entry:last-child{ margin-bottom:0; }
-  .entry-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:1rem;
-    flex-wrap:wrap;
-  }
-  .entry-org{
-    font-size:0.92rem;
-    color:var(--ink-soft);
-    margin-top:0.1rem;
-  }
-  .entry-org em{ font-style:normal; color:var(--ink-faint); }
-  .entry-date{
-    font-family:var(--mono);
-    font-size:0.76rem;
-    color:var(--ink-faint);
-    white-space:nowrap;
-    padding-top:0.3rem;
-  }
-  .entry ul{
-    margin:0.6rem 0 0;
-    padding-left:1.1rem;
-    font-size:0.94rem;
-  }
-  .entry li{ margin-bottom:0.3rem; }
-  .entry li::marker{ color:var(--accent); }
-
-  .tags{
-    display:flex; flex-wrap:wrap; gap:0.4rem;
-    margin-top:0.7rem;
-  }
-  .tag{
-    font-family:var(--mono);
-    font-size:0.72rem;
-    color:var(--accent);
-    background:var(--accent-soft);
-    padding:0.18rem 0.5rem;
-    border-radius:4px;
-  }
-
-  .section-divider{
-    border:none;
-    border-top:1px solid var(--line);
-    margin:2.2rem 0;
-  }
-
-  .sub-heading{
-    font-family:var(--sans);
-    font-weight:600;
-    font-size:0.78rem;
-    letter-spacing:0.02em;
-    color:var(--ink-faint);
-    margin:0 0 1rem;
-  }
+  .news-list li{ display:flex; gap:1.2rem; align-items:flex-start; padding:0.45rem 0; font-size:0.95rem; border:0; background:none; }
+  .news-date{ flex:0 0 6.2rem; font-family:var(--sans); font-size:0.88rem; font-weight:600; color:var(--ink-soft); padding:0; background:none; text-align:left; }
+  .news-list li.older{ display:none; }
+  .news-list.expanded li.older{ display:flex; }
+  .toggle-news{ font:inherit; font-size:0.88rem; color:var(--accent); background:none; border:0; padding:0; margin-top:0.5rem; cursor:pointer; }
+  .toggle-news:hover{ text-decoration:underline; }
 
   /* ---------- Publications ---------- */
-  .pub{ font-size:0.95rem; }
-  .pub + .pub{ margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--line); }
-  .pub-title{ font-family:var(--serif); font-size:1.08rem; font-weight:600; margin-bottom:0.3rem; }
-  .pub-meta{ color:var(--ink-soft); }
-  .pub-status{
-    display:inline-block;
-    font-family:var(--mono);
-    font-size:0.72rem;
-    color:var(--accent);
-    background:var(--accent-soft);
-    padding:0.12rem 0.5rem;
-    border-radius:4px;
-    margin-left:0.4rem;
-  }
+  .pub{ padding:0 0 1.2rem; margin-bottom:1.2rem; border-bottom:1px solid var(--line); }
+  .pub:last-child{ border-bottom:0; }
+  .pub-title{ font-weight:600; font-size:1rem; line-height:1.4; margin-bottom:0.2rem; }
+  .pub-authors{ font-size:0.93rem; color:var(--ink-soft); }
+  .pub-authors strong{ color:var(--ink); font-weight:600; }
+  .pub-venue{ font-size:0.93rem; color:var(--ink-soft); margin-top:0.1rem; }
+  .pub-status{ font-size:0.74rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; padding:0.1rem 0.5rem; border:1px solid var(--line); border-radius:4px; margin-right:0.5rem; color:var(--ink-soft); background:var(--paper); }
+  .pub .links-row{ margin-top:0.5rem; }
+  .pub .btn{ font-size:0.85rem; border:1px solid var(--accent); border-radius:4px; padding:0.05rem 0.5rem; }
+  .pub .btn:hover{ background:var(--accent); color:#fff; text-decoration:none; }
+
+  /* ---------- Jump links ---------- */
+  .jump-row{ display:flex; flex-wrap:wrap; gap:0.3rem 1.2rem; margin-bottom:1.8rem; }
+  .jump-row button{ font:inherit; font-size:0.9rem; background:none; border:0; padding:0; color:var(--accent); cursor:pointer; }
+  .jump-row button:hover{ text-decoration:underline; }
+
+  /* ---------- Entries ---------- */
+  .entry{ padding:0 0 1.3rem; margin-bottom:1.3rem; border-bottom:1px solid var(--line); }
+  .entry:last-child{ border-bottom:0; margin-bottom:0; }
+  .entry-head{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+  .entry-org{ font-size:0.93rem; color:var(--ink-soft); margin-top:0.05rem; }
+  .entry-org em{ font-style:italic; color:var(--ink-soft); }
+  .entry-date{ font-size:0.88rem; color:var(--ink-faint); white-space:nowrap; background:none; padding:0; font-family:var(--sans); }
+  .entry ul{ margin:0.55rem 0 0; padding-left:1.15rem; font-size:0.94rem; }
+  .entry li{ margin-bottom:0.25rem; }
+  .entry li::marker{ color:var(--ink-faint); }
+  .entry .tag-row{ margin:0.7rem 0 0; }
+
+  .sub-heading{ font-size:0.8rem; font-weight:600; letter-spacing:0.06em; color:var(--ink-faint); margin:2rem 0 1rem; }
 
   /* ---------- Education ---------- */
-  .edu-item{ margin-bottom:1.3rem; }
-  .edu-item:last-child{ margin-bottom:0; }
+  .edu-item{ padding:0 0 1.2rem; margin-bottom:1.2rem; border-bottom:1px solid var(--line); }
   .edu-degree{ color:var(--ink-soft); font-size:0.94rem; }
-  .edu-detail{ font-size:0.86rem; color:var(--ink-faint); margin-top:0.15rem; }
-
-  .cert-list{
-    list-style:none; margin:1.4rem 0 0; padding:0;
-    font-size:0.88rem; color:var(--ink-soft);
-  }
-  .cert-list li{ padding:0.3rem 0; border-top:1px solid var(--line); }
-  .cert-list li:last-child{ border-bottom:1px solid var(--line); }
+  .edu-detail{ font-size:0.88rem; color:var(--ink-faint); margin-top:0.1rem; }
+  .edu-item .tag-row{ margin:0.5rem 0 0; }
+  .edu-label{ font-size:0.82rem; font-weight:600; color:var(--ink-soft); margin-top:0.7rem; }
+  .cert-list{ list-style:disc; margin:1rem 0 0; padding-left:1.15rem; font-size:0.93rem; color:var(--ink-soft); }
+  .cert-list li{ padding:0; margin-bottom:0.25rem; background:none; border:0; }
 
   /* ---------- Honors ---------- */
   .honor-list{ list-style:none; margin:0; padding:0; }
-  .honor-list li{
-    display:flex; justify-content:space-between; gap:1rem;
-    padding:0.65rem 0;
-    border-top:1px solid var(--line);
-    font-size:0.93rem;
-  }
-  .honor-list li:last-child{ border-bottom:1px solid var(--line); }
-  .honor-year{
-    font-family:var(--mono);
-    font-size:0.76rem;
-    color:var(--ink-faint);
-    white-space:nowrap;
-    padding-top:0.1rem;
-  }
+  .honor-list li{ display:flex; gap:1.2rem; padding:0.4rem 0; font-size:0.94rem; border:0; background:none; }
+  .honor-list li span:first-child{ flex:1; }
+  .honor-year{ flex:0 0 5.6rem; order:-1; font-size:0.88rem; font-weight:600; color:var(--ink-soft); font-family:var(--sans); }
+  .honor-list li{ flex-direction:row; }
 
   /* ---------- Skills ---------- */
-  .skill-group{ margin-bottom:1.1rem; }
-  .skill-group:last-child{ margin-bottom:0; }
-  .skill-label{
-    font-size:0.82rem;
-    color:var(--ink-faint);
-    margin-bottom:0.45rem;
-  }
-  .chip-row{ display:flex; flex-wrap:wrap; gap:0.45rem; }
-  .chip{
-    font-size:0.85rem;
-    padding:0.28rem 0.7rem;
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:999px;
-  }
+  .skill-group{ margin-bottom:0.9rem; display:flex; gap:1.2rem; align-items:baseline; }
+  .skill-label{ flex:0 0 14rem; font-size:0.92rem; font-weight:600; color:var(--ink); margin:0; }
+  .chip-row{ display:block; font-size:0.94rem; color:var(--ink-soft); }
+  .chip{ display:inline; padding:0; background:none; border-radius:0; color:var(--ink-soft); font-size:inherit; }
+  .chip:not(:last-child)::after{ content:", "; }
 
-  /* ---------- Contact / footer ---------- */
-  .contact-box{
-    background:var(--paper);
-    border-radius:8px;
-    padding:1.6rem 1.75rem;
-  }
-  footer{
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding:2rem 1.5rem 3rem;
-    font-size:0.8rem;
-    color:var(--ink-faint);
-  }
+  /* ---------- Contact ---------- */
+  .contact-box{ background:none; color:var(--ink); padding:0; box-shadow:none; }
+  .contact-box .btn{ background:none; color:var(--accent); border:0; }
+  footer{ max-width:var(--maxw); margin:0 auto; padding:1rem 1.5rem 3rem; font-size:0.82rem; color:var(--ink-faint); border-top:1px solid var(--line); }
 
-  @media (max-width:600px){
-    .header{ flex-direction:column-reverse; gap:1rem; }
-    .portrait{ flex:0 0 auto; }
-    .portrait img{ width:88px; height:88px; }
-    .header-text h1{ font-size:1.8rem; }
-    .entry-date, .news-date{ font-size:0.72rem; }
-    .honor-list li{ flex-direction:column; gap:0.15rem; }
+  @media (max-width:640px){
+    .topbar-inner{ padding:0.7rem 1rem; }
+    main{ padding:0 1rem 2.5rem; }
+    .hero{ flex-direction:column; gap:1.2rem; }
+    .portrait, .portrait .ring{ flex:0 0 auto; width:140px; height:140px; }
+    .hero h1{ font-size:1.9rem; }
+    .news-list li, .honor-list li{ flex-direction:column; gap:0.1rem; }
+    .honor-year{ order:0; }
+    .skill-group{ flex-direction:column; gap:0.1rem; }
+    .skill-label{ flex:0 0 auto; }
+    .tabs{ gap:1.1rem; }
+  }
+  /* ---------- Light colour layer: navy + teal only ---------- */
+  :root{ --teal:#0E8A96; --navy-soft:#E8F0F8; --teal-soft:#E3F4F5; }
+  body{ background:linear-gradient(180deg, #F3F8FC 0, #ffffff 380px) no-repeat; }
+  .topbar{ border-bottom:0; box-shadow:0 1px 0 var(--line); }
+  .topbar::after{ content:""; display:block; height:3px; background:linear-gradient(90deg, var(--accent), var(--teal)); }
+  .brand{ color:var(--accent); }
+  .tabs button[aria-selected="true"]{ background:var(--navy-soft); border-bottom-color:transparent; padding:0.2rem 0.8rem; border-radius:999px; color:var(--accent); }
+  .tabs button{ padding:0.2rem 0.8rem; border-radius:999px; }
+  .tabs button:hover{ background:var(--paper); }
+  .tabs{ gap:0.3rem; }
+
+  h2{ border-bottom:1px solid var(--line); position:relative; }
+  h2::after{ content:""; position:absolute; left:0; bottom:-1px; width:56px; height:3px; background:linear-gradient(90deg, var(--accent), var(--teal)); border-radius:2px; }
+  .hero h1{ color:var(--accent); }
+
+  .tag{ background:var(--navy-soft); border-color:transparent; color:var(--accent); }
+  .tag:nth-child(even){ background:var(--teal-soft); color:#0A6C76; }
+
+  .news-date{ color:var(--teal); }
+  .honor-year{ color:var(--teal); }
+  .entry-date{ color:var(--teal); font-weight:600; }
+  .entry-head h3{ color:var(--accent); }
+  .pub-title{ color:var(--accent); }
+  .pub-status{ background:var(--teal-soft); border-color:transparent; color:#0A6C76; }
+  .pub:first-of-type .pub-status{ background:#FFF1EE; color:#C2412F; }
+
+  .portrait img{ border:3px solid #fff; box-shadow:0 4px 14px rgba(31,78,121,0.18); border-radius:10px; }
+  .entry, .pub, .edu-item{ border-left:3px solid var(--navy-soft); padding-left:1rem; }
+  .entry:nth-child(even){ border-left-color:var(--teal-soft); }
+  .entry li::marker, .cert-list li::marker{ color:var(--teal); }
+  .skill-label{ color:var(--accent); }
+  .jump-row button{ background:var(--navy-soft); padding:0.15rem 0.75rem; border-radius:999px; font-size:0.86rem; }
+  .jump-row button:hover{ background:var(--teal-soft); text-decoration:none; }
+  .btn:hover{ color:var(--teal); }
+  .contact-box{ background:var(--navy-soft); border-radius:10px; padding:1.3rem 1.5rem; }
+  footer{ border-top:0; }
+  @media (max-width:640px){ .news-box{ max-height:22rem; } .tabs button, .tabs button[aria-selected="true"]{ padding:0.2rem 0.6rem; } }
+  /* ---------- Compact scrolling news ---------- */
+  .news-box{ max-height:17rem; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:0.35rem 1rem; background:#fff; scrollbar-width:thin; scrollbar-color:#b8c7d6 transparent; }
+  .news-box:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .news-list li{ padding:0.38rem 0; font-size:0.92rem; line-height:1.5; border-bottom:1px dashed var(--line); }
+  .news-list li:last-child{ border-bottom:0; }
+  .news-list li.older{ display:flex; }
+  .news-date{ flex:0 0 5.6rem; font-size:0.82rem; padding-top:0.08rem; }
+  .new-badge{ display:inline-block; font-size:0.66rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; padding:0.02rem 0.4rem; margin-right:0.45rem; border-radius:4px; background:#FFF1EE; color:#C2412F; vertical-align:0.08em; }
+  .news-hint{ font-size:0.78rem; color:var(--ink-faint); margin-top:0.35rem; transition:opacity .2s; }
+  .news-hint.hidden{ opacity:0; }
+  /* tighter news spacing */
+  #news{ margin-bottom:2rem; }
+  #news h2{ margin-bottom:0.6rem; }
+  .news-box{ max-height:13.5rem; padding:0.1rem 0.8rem; border-radius:8px; }
+  .news-list li{ padding:0.22rem 0; font-size:0.9rem; line-height:1.4; gap:0.8rem; }
+  .news-date{ flex:0 0 5rem; font-size:0.78rem; padding-top:0.05rem; }
+  .new-badge{ font-size:0.6rem; padding:0 0.32rem; margin-right:0.35rem; }
+  .news-hint{ margin-top:0.2rem; font-size:0.74rem; }
+  @media (max-width:640px){ .news-box{ max-height:18rem; } .news-list li{ gap:0; } }
+  /* mobile fix: in a column layout the fixed flex-basis became a fixed height, leaving big gaps */
+  @media (max-width:640px){
+    .news-date, .honor-year{ flex:0 0 auto; }
+    .news-list li{ gap:0.05rem; padding:0.35rem 0; }
+    .honor-list li{ gap:0.05rem; }
   }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner" id="nav-links">
-    <a href="#about">About</a>
-    <a href="#publications">Publications</a>
-    <a href="#news">News</a>
-    <a href="#experience">Experience</a>
-    <a href="#research">Research &amp; Projects</a>
-    <a href="#education">Education</a>
-    <a href="#honors">Honors</a>
-    <a href="#skills">Skills</a>
-    <a href="#leadership">Leadership</a>
-    <a href="#contact">Contact</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" data-tab="home">Anisha Mohapatra</a>
+    <nav class="tabs" role="tablist" aria-label="Site sections">
+      <button role="tab" id="t-home" aria-controls="tab-home" aria-selected="true" data-tab="home">Home</button>
+      <button role="tab" id="t-experience" aria-controls="tab-experience" aria-selected="false" data-tab="experience">Research &amp; Experience</button>
+      <button role="tab" id="t-more" aria-controls="tab-more" aria-selected="false" data-tab="more">More</button>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="header">
-      <div class="header-text">
-        <h1>Anisha Mohapatra</h1>
-        <div class="role-line">MS student in Robotics, University of Michigan</div>
+  <!-- ====================== TAB 1: HOME ====================== -->
+  <div class="panel active" id="tab-home" role="tabpanel" aria-labelledby="t-home">
 
-        <p>I'm a Master's student in Robotics at the University of Michigan, Ann Arbor.
-          My research interests are in controls, multi-agent systems, optimization, and
-          robot learning.</p>
+    <section id="about">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Anisha Mohapatra</h1>
+          <div class="role-line">MS student in Robotics, University of Michigan</div>
 
-        <p>During the summer of 2026, before starting at Michigan, I worked remotely
-          with Prof. Max Simchowitz at Carnegie Mellon University on the DexterLab
-          project, which introduced me to robotics research in learning and
-          manipulation. Before that, I spent a year as a Research Project Associate at
-          the AI &amp; Robotics Lab, IISc Bangalore, under Prof. Suresh Sundaram, working
-          on optimization-based planning for Urban Air Mobility — vertiport siting,
-          airspace design, and multi-eVTOL scheduling — through mathematical modeling
-          and simulation. This work led to an accepted manuscript, "Vertiport Location
-          Optimisation for Urban Air Mobility under Time-Varying Traffic and Passenger
-          Behavior," at the IEEE Aerospace, Space and Defence Conference 2026, and
-          another, "Mathematical Modeling Algorithm for Multi-UAV Scheduling" (with
-          Shridhar Velhal, LTU Sweden, and Prof. Suresh Sundaram), currently in
-          preparation.</p>
+          <p>I'm a Master's student in Robotics at the University of Michigan, Ann Arbor. My current
+            research is on memory models for robotic manipulation and on semantic safety for robot
+            control, combining vision-language models with control barrier functions and
+            learning-based control.</p>
 
-        <p class="lede">I completed my B.Tech in Mechanical Engineering at NIT Rourkela,
-          where my thesis focused on nonlinear 6-DOF modeling of an autonomous
-          underwater vehicle in MATLAB/Simulink for navigation and control under
-          ocean-current disturbances. I also worked on ROS-based navigation,
-          manipulation, and control for an autonomous agricultural robot through the
-          e-Yantra Robotics Challenge. Outside of research, I train in fine arts and
-          enjoy public speaking.</p>
+          <div class="tag-row">
+            <span class="tag">Robot Learning</span>
+            <span class="tag t2">Manipulation</span>
+            <span class="tag t3">Safe Control</span>
+            <span class="tag">Optimization</span>
+            <span class="tag t2">Multi-Agent Systems</span>
+          </div>
 
+          <p>During the summer of 2026, before starting at Michigan, I worked remotely with Prof. Max
+            Simchowitz at Carnegie Mellon University on the DexterLab project, which introduced me to
+            robotics research in learning and manipulation. Before that, I spent a year on
+            optimization-based planning for Urban Air Mobility, covering vertiport siting, airspace
+            design, and multi-eVTOL scheduling through mathematical modeling and simulation. This work
+            led to an accepted manuscript, "Vertiport Location Optimisation for Urban Air Mobility under
+            Time-Varying Traffic and Passenger Behavior," at the IEEE Space, Aerospace and Defense
+            Conference 2026, and a journal paper, "Real-time Priority-aware UAS Arrival Planning
+            Framework for Multi-layer UTM," currently under review at the AIAA Journal of Aerospace
+            Information Systems.</p>
+
+          <p class="lede">I completed my B.Tech in Mechanical Engineering at NIT Rourkela,
+            where my thesis focused on nonlinear 6-DOF modeling of an autonomous
+            underwater vehicle in MATLAB/Simulink for navigation and control under
+            ocean-current disturbances. I also worked on ROS-based navigation,
+            manipulation, and control for an autonomous agricultural robot through the
+            e-Yantra Robotics Challenge. Outside of research, I train in fine arts and
+            enjoy public speaking.</p>
+
+          <div class="links-row">
+            <a class="btn primary" href="mailto:anishamo@umich.edu">Email</a>
+            <a class="btn teal" href="https://www.linkedin.com/in/anisha-mohapatra-8ba264178/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn coral" href="https://github.com/Anishamohapatra6" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://scholar.google.com/citations?user=YCLjNKQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+            <a class="btn" href="ORCID_URL_HERE" target="_blank" rel="noopener">ORCID</a>
+            <a class="btn" href="https://drive.google.com/file/d/1Q543Lmm98hRbZMc6AR31wTfy4EZcZ37Z/view?usp=sharing" target="_blank" rel="noopener">CV (PDF)</a>
+          </div>
+        </div>
+
+        <div class="portrait">
+          <!-- Photo served from Google Drive. For a faster, more reliable load, download the
+               file, add it to the repo as profile.jpg, and change this src to "profile.jpg". -->
+          <div class="ring">
+            <img src="https://drive.google.com/thumbnail?id=1ogLa1FTglMPBZ2ETdSxgp_BzGTBykqVS&sz=w500" alt="Anisha Mohapatra" onerror="this.parentElement.parentElement.style.display='none'">
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional photo strip: add image files to the repo, then uncomment and edit.
+      <div class="photo-strip">
+        <img src="photo1.jpg" alt="Robotics outreach event">
+        <img src="photo2.jpg" alt="Lab">
+        <img src="photo3.jpg" alt="Conference">
+      </div>
+      -->
+    </section>
+
+    <!-- NEWS -->
+    <section id="news">
+      <h2>Recently</h2>
+      <div class="news-box" id="news-box" tabindex="0" role="region" aria-label="News, scrollable">
+      <ul class="news-list" id="news-list">
+        <li><span class="news-date">Oct 2026</span><span class="news-text"><span class="new-badge">New</span>Robotics Outreach Volunteer and Ambassador, Robotics Department, University of Michigan.</span></li>
+        <li><span class="news-date">Oct 2026</span><span class="news-text"><span class="new-badge">New</span>Research Assistant at the Manipulation and Machine Intelligence Lab, University of Michigan, with Prof. Nima Fazeli, in collaboration with Prof. Max Simchowitz (CMU), on memory models for manipulation.</span></li>
+        <li><span class="news-date">Sep 2026</span><span class="news-text"><span class="new-badge">New</span>Research Graduate Student (ROB 590) at the Distributed Autonomous Systems and Control Lab, University of Michigan, with Prof. Dimitra Panagou, on semantic safety.</span></li>
+        <li><span class="news-date">Aug 2026</span><span class="news-text">Started my MS in Robotics at the University of Michigan.</span></li>
+        <li><span class="news-date">Aug 2026</span><span class="news-text">Vertiport location optimisation paper accepted at the IEEE Space, Aerospace and Defense Conference 2026.</span></li>
+        <li><span class="news-date">Summer 2026</span><span class="news-text">Remote research with Prof. Max Simchowitz, Carnegie Mellon University (DexterLab).</span></li>
+        <li><span class="news-date">May 2025</span><span class="news-text">Joined the AI &amp; Robotics Lab, IISc Bangalore, as Research Project Associate.</span></li>
+        <li><span class="news-date">Jul 2024</span><span class="news-text">Assistant Engineering Manager at ITC Limited, leading Industry 4.0 automation.</span></li>
+        <li><span class="news-date">Apr 2024</span><span class="news-text">2nd runner-up and campus winner among 1,500+ teams, Ohm Challenge, Bajaj Auto.</span></li>
+      </ul>
+      </div>
+      <div class="news-hint" id="news-hint">Scroll for earlier updates</div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <div class="pub review">
+        <div class="pub-title">Real-time Priority-aware UAS Arrival Planning Framework for Multi-layer UTM</div>
+        <div class="pub-authors"><strong>Anisha Mohapatra</strong>, Prasanna Ramamurthy, Shridhar Velhal, M. Sethumadhavan, Suresh Sundaram</div>
+        <div class="pub-venue"><span class="pub-status">Under review</span><em>AIAA Journal of Aerospace Information Systems</em></div>
         <div class="links-row">
-          <a href="mailto:anishamo@umich.edu">Email</a>
-          <a href="https://www.linkedin.com/in/anisha-mohapatra-8ba264178/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/Anishamohapatra6" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://drive.google.com/file/d/1sCm9ns2xbS00eegsw1lNeydwAz0iNJ-Q/view?usp=sharing" target="_blank" rel="noopener">CV (PDF)</a>
+          <a class="btn coral" href="https://arxiv.org/abs/2611.28459" target="_blank" rel="noopener">arXiv:2611.28459</a>
         </div>
       </div>
 
-      <div class="portrait">
-        <!-- Photo served from Google Drive. If you'd rather host it yourself,
-             download the file, add it to the repo as profile.jpg, and change
-             this src back to "profile.jpg" for a more reliable, faster load. -->
-        <img src="https://drive.google.com/thumbnail?id=17lMXa5tZZHSyQ_HusIH3ZwwiLGI0li9E&sz=w500" alt="Anisha Mohapatra" onerror="this.parentElement.style.display='none'">
+      <div class="pub">
+        <div class="pub-title">Vertiport Location Optimisation for Urban Air Mobility under Time-Varying Traffic and Passenger Behavior</div>
+        <div class="pub-authors">Prasanna Ramamurthy, <strong>Anisha Mohapatra</strong>, Rudrashis Majumder, Suresh Sundaram, M. Sethumadhavan, Adishesha CS</div>
+        <div class="pub-venue"><span class="pub-status">Accepted and presented</span><em>IEEE Space, Aerospace and Defense Conference</em>, 2026</div>
       </div>
+    </section>
+
+  </div>
+
+  <!-- ====================== TAB 2: RESEARCH & EXPERIENCE ====================== -->
+  <div class="panel" id="tab-experience" role="tabpanel" aria-labelledby="t-experience" hidden>
+
+    <div class="jump-row">
+      <button type="button" data-jump="experience">Experience</button>
+      <button type="button" data-jump="research">Research &amp; Projects</button>
     </div>
-  </section>
 
-  <!-- PUBLICATIONS -->
-  <section id="publications">
-    <h2>Publications</h2>
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2>Experience</h2>
 
-    <div class="pub">
-      <div class="pub-title">Vertiport Location Optimisation for Urban Air Mobility under Time-Varying Traffic and Passenger Behavior</div>
-      <div class="pub-meta">Anisha Mohapatra, Suresh Sundaram <span class="pub-status">Accepted &middot; IEEE Aerospace, Space and Defence Conference 2026</span></div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-title">Mathematical Modeling Algorithm for Multi-UAV Scheduling</div>
-      <div class="pub-meta">Anisha Mohapatra, Shridhar Velhal, Suresh Sundaram <span class="pub-status">In preparation</span></div>
-    </div>
-  </section>
-
-  <!-- NEWS -->
-  <section id="news">
-    <h2>News</h2>
-    <ul class="news-list">
-      <li><span class="news-date">Aug 2026</span><span>Started my MS in Robotics at the University of Michigan, Ann Arbor.</span></li>
-      <li><span class="news-date">Aug 2026</span><span>"Vertiport Location Optimisation for Urban Air Mobility under Time-Varying Traffic and Passenger Behavior" accepted at the IEEE Aerospace, Space and Defence Conference.</span></li>
-      <li><span class="news-date">Summer 2026</span><span>Worked remotely with Prof. Max Simchowitz at Carnegie Mellon University on the DexterLab project.</span></li>
-      <li><span class="news-date">May 2025</span><span>Joined the AI &amp; Robotics Lab at IISc Bangalore as a Research Project Associate, under Prof. Suresh Sundaram.</span></li>
-      <li><span class="news-date">Jul 2024</span><span>Started as Assistant Engineering Manager at ITC Limited, leading Industry 4.0 automation work.</span></li>
-      <li><span class="news-date">Apr 2024</span><span>Team QO9D placed 2nd runner-up and campus winner among 1,500+ teams at the Ohm Challenge on EV battery technology, hosted by Bajaj Auto.</span></li>
-    </ul>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <h2>Experience</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Research Intern (remote)</h3>
-          <div class="entry-org">DexterLab, Carnegie Mellon University &middot; <em>advised by Prof. Max Simchowitz</em></div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Research Intern (remote)</h3>
+            <div class="entry-org">DexterLab, Carnegie Mellon University &middot; <em>advised by Prof. Max Simchowitz</em></div>
+          </div>
+          <div class="entry-date">Summer 2026</div>
         </div>
-        <div class="entry-date">Summer 2026</div>
+        <ul>
+          <li>Contributed remotely to the DexterLab project, gaining hands-on exposure to robotics research in learning and manipulation.</li>
+        </ul>
+        <div class="tag-row"><span class="tag">Robot Learning</span><span class="tag t2">Manipulation</span></div>
       </div>
-      <ul>
-        <li>Contributed remotely to the DexterLab project, gaining hands-on exposure to robotics research in learning and manipulation.</li>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Research Project Associate</h3>
+            <div class="entry-org">AI &amp; Robotics Lab, Indian Institute of Science, Bangalore &middot; <em>advised by Prof. Suresh Sundaram</em></div>
+          </div>
+          <div class="entry-date">May 2025 &ndash; May 2026</div>
+        </div>
+        <ul>
+          <li>Developed scheduling algorithms using spatio-temporal constraints and ROS2&ndash;Gazebo simulations for arrival/departure planning, achieving collision-free multi-eVTOL operations in UAM.</li>
+          <li>Developed an end-to-end Urban Air Mobility (UAM) planning framework for eVTOL operations using MILP / ILP mathematical models in Python (Gurobi) for vertiport siting, ground layout, and terminal airspace sectorization.</li>
+          <li>Formulated hub-location and mode-choice models that balance network accessibility, user time cost, and infrastructure footprint while enforcing safety and connectivity constraints.</li>
+          <li>Demonstrated that a pier-type vertiport layout can safely support high-throughput eVTOL operations in representative urban-demand scenarios.</li>
+        </ul>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag t2">Gurobi</span><span class="tag t3">MILP/ILP</span><span class="tag">ROS2</span><span class="tag t2">Gazebo</span></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Assistant Engineering Manager</h3>
+            <div class="entry-org">ITC Limited &middot; Pan-India</div>
+          </div>
+          <div class="entry-date">Jul 2024 &ndash; Apr 2025</div>
+        </div>
+        <ul>
+          <li>Automated the finger-snacks line at ITC Pudukkottai: replaced manual blender discharge with servo control and automated extruder feed using ultrasonic sensing and PLC logic.</li>
+          <li>Built a computer-vision sheet-tracking system to catch misalignment on the packaging line, reducing scrap.</li>
+          <li>Combined changes lifted OEE by 5%, cut unplanned downtime by 45%, and raised process efficiency by 25%.</li>
+          <li>Mapped the P&amp;ID of the ICML Panchla plant and led a water-conservation retrofit saving ~52 KLD of fresh water.</li>
+        </ul>
+        <div class="tag-row"><span class="tag">Industry 4.0</span><span class="tag t2">SCADA</span><span class="tag t3">PLC</span><span class="tag">Computer Vision</span></div>
+      </div>
+
+      <div class="sub-heading">EARLIER INTERNSHIPS</div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Robotics Research Intern</h3>
+            <div class="entry-org">AI &amp; Mechatronics Lab, IIT Bhubaneswar</div>
+          </div>
+          <div class="entry-date">Dec 2023 &ndash; Jan 2024</div>
+        </div>
+        <ul>
+          <li>Modeled a 4-DOF upper-limb exoskeleton in MATLAB/Simscape and planned biomechanically-constrained trajectories for industrial use.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>R&amp;D Intern</h3>
+            <div class="entry-org">Bajaj Auto Ltd, Pune</div>
+          </div>
+          <div class="entry-date">May &ndash; Jul 2023</div>
+        </div>
+        <ul>
+          <li>Built a Python model of a particle impact damper and tuned geometric parameters for nearly 10% better vibration attenuation.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>eYSIP Research Intern</h3>
+            <div class="entry-org">e-Yantra Lab, IIT Bombay &middot; Remote</div>
+          </div>
+          <div class="entry-date">May &ndash; Jun 2022</div>
+        </div>
+        <ul>
+          <li>Designed laser-cut ventilation assemblies in SolidWorks/AutoCAD and ran CFD airflow studies in ANSYS/OpenFOAM for COVID-ward safety.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RESEARCH & PROJECTS -->
+    <section id="research">
+      <h2>Research &amp; Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Dynamics of an Autonomous Underwater Vehicle Under Ocean Currents</h3>
+            <div class="entry-org">Undergraduate thesis, NIT Rourkela &middot; <em>advised by Prof. Hara Prasad Roy</em></div>
+          </div>
+          <div class="entry-date">Aug 2023 &ndash; May 2024</div>
+        </div>
+        <ul>
+          <li>Derived a nonlinear 6-DOF AUV model (body&ndash;earth frame transforms, Euler-angle kinematics, Newton&ndash;Euler dynamics) with hydrodynamic and current terms.</li>
+          <li>Implemented the model in MATLAB/Simulink with added mass, drag, buoyancy, and actuator dynamics.</li>
+          <li>Found that a 1.2 m/s current significantly increases lateral path deviation and depth error compared to still water, under identical thruster inputs.</li>
+        </ul>
+        <div class="tag-row"><span class="tag">MATLAB</span><span class="tag t2">Simulink</span><span class="tag t3">Hydrodynamics</span></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Hybrid Drivetrain Design &amp; Analysis</h3>
+            <div class="entry-org">Team BlueStreak, NIT Rourkela</div>
+          </div>
+          <div class="entry-date">2022 &ndash; 2023</div>
+        </div>
+        <ul>
+          <li>Designed and manufactured a hybrid drivetrain for a tadpole trike, validating the crankset and cassette in ANSYS Structural.</li>
+          <li>Built a MATLAB/Simulink powertrain model for drive-cycle energy analysis, battery sizing, and SOC estimation.</li>
+          <li>Designed a microcontroller-based electric-assist system for a recumbent bike with automatic throttle control.</li>
+        </ul>
+        <div class="tag-row"><span class="tag">ANSYS</span><span class="tag t2">Simulink</span><span class="tag t3">EV Modeling</span></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Autonomous Navigation &amp; Manipulation of AgriBot</h3>
+            <div class="entry-org">e-Yantra Robotics Challenge, IIT Bombay &middot; Team AB1214 <em>(led)</em></div>
+          </div>
+          <div class="entry-date">2021 &ndash; 2022</div>
+        </div>
+        <ul>
+          <li>Built ROS1 software stacks for navigation, control, and UR5 manipulation on the IIT Bombay greenhouse robot.</li>
+          <li>Integrated OpenCV perception and a teleoperation setup for remote task execution.</li>
+          <li>Led the team to International 2nd Runner-up in the Agribot theme.</li>
+        </ul>
+        <div class="tag-row"><span class="tag">ROS</span><span class="tag t2">OpenCV</span><span class="tag t3">Manipulation</span></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ====================== TAB 3: MORE ====================== -->
+  <div class="panel" id="tab-more" role="tabpanel" aria-labelledby="t-more" hidden>
+
+    <div class="jump-row">
+      <button type="button" data-jump="education">Education</button>
+      <button type="button" data-jump="honors">Honors</button>
+      <button type="button" data-jump="skills">Skills</button>
+      <button type="button" data-jump="leadership">Leadership</button>
+      <button type="button" data-jump="contact">Contact</button>
+    </div>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="edu-item">
+        <h3>University of Michigan, Ann Arbor</h3>
+        <div class="edu-degree">Master of Science in Robotics</div>
+        <div class="edu-detail">Aug 2026 &ndash; May 2028</div>
+        <div class="edu-label">Coursework</div>
+        <div class="tag-row">
+          <span class="tag">Machine Learning</span>
+          <span class="tag t2">3D Robot Perception</span>
+          <span class="tag t3">Robot Kinematics, Dynamics and Control</span>
+          <span class="tag">Mathematics for Robotics</span>
+        </div>
+      </div>
+
+      <div class="edu-item alt">
+        <h3>National Institute of Technology Rourkela</h3>
+        <div class="edu-degree">Bachelor of Technology in Mechanical Engineering &middot; CGPA 3.63/4.00</div>
+        <div class="edu-detail">Dec 2020 &ndash; Jun 2024</div>
+        <div class="edu-detail">B.Tech thesis: <em>Dynamics of Autonomous Underwater Vehicle (AUV) Considering Water Currents</em></div>
+      </div>
+
+      <ul class="cert-list">
+        <li>Robotics: Basic and Selected Advanced Concepts &mdash; IISc Bangalore, NPTEL</li>
+        <li>Finite Element Analysis I &amp; II &mdash; IIT Kanpur, NPTEL</li>
+        <li>Machine Dynamics with MATLAB &mdash; RWTHx, Aachen University (edX)</li>
+        <li>Control Design Onramp with Simulink &mdash; MathWorks</li>
+        <li>Diploma in Fine Arts &mdash; Surnandan Bharati</li>
       </ul>
-      <div class="tags"><span class="tag">Robot Learning</span><span class="tag">Manipulation</span></div>
-    </div>
+    </section>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Research Project Associate</h3>
-          <div class="entry-org">AI &amp; Robotics Lab, Indian Institute of Science, Bangalore &middot; <em>advised by Prof. Suresh Sundaram</em></div>
-        </div>
-        <div class="entry-date">May 2025 – May 2026</div>
-      </div>
-      <ul>
-        <li>Built an end-to-end MILP/ILP planning framework in Python and Gurobi for eVTOL vertiport siting, ground layout, and terminal airspace sectorization.</li>
-        <li>Formulated hub-location and mode-choice models balancing accessibility, user time cost, and infrastructure footprint under safety and connectivity constraints.</li>
-        <li>Showed that a pier-type vertiport with a four-ring, ~80 m control zone can safely support 70–80 operations/hour under representative urban demand.</li>
-        <li>Currently developing spatio-temporal scheduling algorithms for collision-free multi-eVTOL operations, validated in ROS2/Gazebo.</li>
+    <!-- HONORS -->
+    <section id="honors">
+      <h2>Honors &amp; Awards</h2>
+      <ul class="honor-list">
+        <li><span>2nd Runners-up &amp; Campus Winner among 1,500+ teams for an EV battery algorithm at the Ohm Challenge, Bajaj Auto Technology Limited</span><span class="honor-year">Apr 2024</span></li>
+        <li><span>Semi-finalist, POC round qualifier at the 6th Techgium Competition (L&amp;T Technology Services) for an active torque-vectoring system using predictive error-based control</span><span class="honor-year">Apr 2023</span></li>
+        <li><span>Winner, G20 Elocution Competition, NIT Rourkela &amp; Eastern Zone G20 Committee, for a speech on achieving global sustainability goals</span><span class="honor-year">Apr 2023</span></li>
+        <li><span>National Runners-up, ASME Hybrid Human Powered Vehicle Challenge (EFx 2023), Critical Design Report presentation, Team BlueStreak 10.0</span><span class="honor-year">Mar 2023</span></li>
+        <li><span>National Runners-up among 100+ teams at DecodEV (WUElev8, IIITD &amp; TelioEV) for a smart AI-based thermal-management system to reduce EV fires</span><span class="honor-year">Sep 2022</span></li>
+        <li><span>Semi-finalist, national-level Flipkart Grid warehouse robotics competition, for multi-agent warehouse planning robots</span><span class="honor-year">Aug 2022</span></li>
+        <li><span>World rank 2nd (CDR Presentation) &amp; World rank 3rd (Innovation Challenge) at ASME eHPVC, Team BlueStreak 9.0</span><span class="honor-year">Mar 2022</span></li>
+        <li><span>International 2nd Runners-up, Agribot theme, e-Yantra Robotics Competition (IIT Bombay &amp; MHRD), as team lead, Team AB1214</span><span class="honor-year">Mar 2022</span></li>
       </ul>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Gurobi</span><span class="tag">MILP/ILP</span><span class="tag">ROS2</span><span class="tag">Gazebo</span></div>
-    </div>
+    </section>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Assistant Engineering Manager</h3>
-          <div class="entry-org">ITC Limited &middot; Pan-India</div>
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+
+      <div class="skill-group">
+        <div class="skill-label">Programming Languages</div>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip t2">MATLAB</span><span class="chip t3">C++</span><span class="chip">C</span><span class="chip t2">HTML/CSS</span>
         </div>
-        <div class="entry-date">Jul 2024 – Apr 2025</div>
       </div>
-      <ul>
-        <li>Automated the finger-snacks line at ITC Pudukkottai: replaced manual blender discharge with servo control and automated extruder feed using ultrasonic sensing and PLC logic.</li>
-        <li>Built a computer-vision sheet-tracking system to catch misalignment on the packaging line, reducing scrap.</li>
-        <li>Combined changes lifted OEE by 5%, cut unplanned downtime by 45%, and raised process efficiency by 25%.</li>
-        <li>Mapped the P&amp;ID of the ICML Panchla plant and led a water-conservation retrofit saving ~52 KLD of fresh water.</li>
-      </ul>
-      <div class="tags"><span class="tag">Industry 4.0</span><span class="tag">SCADA</span><span class="tag">PLC</span><span class="tag">Computer Vision</span></div>
-    </div>
 
-    <hr class="section-divider">
-    <div class="sub-heading">EARLIER INTERNSHIPS</div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Robotics Research Intern</h3>
-          <div class="entry-org">AI &amp; Mechatronics Lab, IIT Bhubaneswar</div>
+      <div class="skill-group">
+        <div class="skill-label">Robotics, Simulation and Optimization</div>
+        <div class="chip-row">
+          <span class="chip">ROS2</span><span class="chip t2">ROS1</span><span class="chip t3">Gazebo</span><span class="chip">Mujoco</span><span class="chip t2">Isaac Sim</span><span class="chip t3">Webots</span><span class="chip">Simulink</span><span class="chip t2">Gurobi Optimizer</span>
         </div>
-        <div class="entry-date">Dec 2023 – Jan 2024</div>
       </div>
-      <ul>
-        <li>Modeled a 4-DOF upper-limb exoskeleton in MATLAB/Simscape and planned biomechanically-constrained trajectories for industrial use.</li>
-      </ul>
-    </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>R&amp;D Intern</h3>
-          <div class="entry-org">Bajaj Auto Ltd, Pune</div>
+      <div class="skill-group">
+        <div class="skill-label">CAD and Analysis</div>
+        <div class="chip-row">
+          <span class="chip">SolidWorks</span><span class="chip t2">AutoCAD</span><span class="chip t3">Ansys</span><span class="chip">Duct Sizer</span>
         </div>
-        <div class="entry-date">May – Jul 2023</div>
       </div>
-      <ul>
-        <li>Built a Python model of a particle impact damper and tuned geometric parameters for nearly 10% better vibration attenuation.</li>
-      </ul>
-    </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>eYSIP Research Intern</h3>
-          <div class="entry-org">e-Yantra Lab, IIT Bombay &middot; Remote</div>
+      <div class="skill-group">
+        <div class="skill-label">Operating Systems</div>
+        <div class="chip-row">
+          <span class="chip">Linux</span><span class="chip t2">Windows</span>
         </div>
-        <div class="entry-date">May – Jun 2022</div>
       </div>
-      <ul>
-        <li>Designed laser-cut ventilation assemblies in SolidWorks/AutoCAD and ran CFD airflow studies in ANSYS/OpenFOAM for COVID-ward safety.</li>
-      </ul>
-    </div>
-  </section>
 
-  <!-- RESEARCH & PROJECTS -->
-  <section id="research">
-    <h2>Research &amp; Projects</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Dynamics of an Autonomous Underwater Vehicle Under Ocean Currents</h3>
-          <div class="entry-org">Undergraduate thesis, NIT Rourkela &middot; <em>advised by Prof. Hara Prasad Roy</em></div>
+      <div class="skill-group">
+        <div class="skill-label">Extracurricular</div>
+        <div class="chip-row">
+          <span class="chip t3">Fine Arts</span><span class="chip">Public Speaking</span>
         </div>
-        <div class="entry-date">Aug 2023 – May 2024</div>
       </div>
-      <ul>
-        <li>Derived a nonlinear 6-DOF AUV model — body–earth frame transforms, Euler-angle kinematics, Newton–Euler dynamics — with hydrodynamic and current terms.</li>
-        <li>Implemented the model in MATLAB/Simulink with added mass, drag, buoyancy, and actuator dynamics.</li>
-        <li>Found that a 1.2 m/s current significantly increases lateral path deviation and depth error compared to still water, under identical thruster inputs.</li>
-      </ul>
-      <div class="tags"><span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">Hydrodynamics</span></div>
-    </div>
+    </section>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Hybrid Drivetrain Design &amp; Analysis</h3>
-          <div class="entry-org">Team BlueStreak, NIT Rourkela</div>
+    <!-- LEADERSHIP -->
+    <section id="leadership">
+      <h2>Leadership &amp; Volunteering</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Robotics Outreach Volunteer and Ambassador</h3>
+            <div class="entry-org">Robotics Department, University of Michigan</div>
+          </div>
+          <div class="entry-date">Oct 2026 &ndash; Present</div>
         </div>
-        <div class="entry-date">2022 – 2023</div>
+        <ul>
+          <li>Demonstrated a Unitree Go robot dog at outreach events for schools and robotics programs.</li>
+          <li>Introduced 100+ elementary school students to robotics through simple explanations of how robots work.</li>
+        </ul>
       </div>
-      <ul>
-        <li>Designed and manufactured a hybrid drivetrain for a tadpole trike, validating the crankset and cassette in ANSYS Structural.</li>
-        <li>Built a MATLAB/Simulink powertrain model for drive-cycle energy analysis, battery sizing, and SOC estimation.</li>
-        <li>Designed a microcontroller-based electric-assist system for a recumbent bike with automatic throttle control.</li>
-      </ul>
-      <div class="tags"><span class="tag">ANSYS</span><span class="tag">Simulink</span><span class="tag">EV Modeling</span></div>
-    </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Autonomous Navigation &amp; Manipulation of AgriBot</h3>
-          <div class="entry-org">e-Yantra Robotics Challenge, IIT Bombay &middot; Team AB1214 <em>(led)</em></div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Vice President</h3>
+            <div class="entry-org">American Society of Mechanical Engineers (ASME), NIT Rourkela Chapter</div>
+          </div>
+          <div class="entry-date">May 2022 &ndash; Apr 2023</div>
         </div>
-        <div class="entry-date">2021 – 2022</div>
+        <ul>
+          <li>Led a team of 50+ students from interdisciplinary branches and organized two national-level events.</li>
+          <li>Chapter received the ASME India Outstanding Community Engagement Award during my tenure.</li>
+        </ul>
       </div>
-      <ul>
-        <li>Built ROS1 software stacks for navigation, control, and UR5 manipulation on the IIT Bombay greenhouse robot.</li>
-        <li>Integrated OpenCV perception and a teleoperation setup for remote task execution.</li>
-        <li>Led the team to International 2nd Runner-up in the Agribot theme.</li>
-      </ul>
-      <div class="tags"><span class="tag">ROS</span><span class="tag">OpenCV</span><span class="tag">Manipulation</span></div>
-    </div>
-  </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <h2>Education</h2>
-
-    <div class="edu-item">
-      <h3>University of Michigan, Ann Arbor</h3>
-      <div class="edu-degree">Master of Science in Robotics</div>
-      <div class="edu-detail">Aug 2026 – May 2028</div>
-    </div>
-
-    <div class="edu-item">
-      <h3>National Institute of Technology Rourkela</h3>
-      <div class="edu-degree">Bachelor of Technology in Mechanical Engineering &middot; CGPA 3.63/4.00</div>
-      <div class="edu-detail">Dec 2020 – Jun 2024</div>
-      <div class="edu-detail">B.Tech thesis: <em>Dynamics of Autonomous Underwater Vehicle (AUV) Considering Water Currents</em></div>
-    </div>
-
-    <ul class="cert-list">
-      <li>Robotics: Basic and Selected Advanced Concepts — IISc Bangalore, NPTEL</li>
-      <li>Finite Element Analysis I &amp; II — IIT Kanpur, NPTEL</li>
-      <li>Machine Dynamics with MATLAB — RWTHx, Aachen University (edX)</li>
-      <li>Control Design Onramp with Simulink — MathWorks</li>
-      <li>Diploma in Fine Arts — Surnandan Bharati</li>
-    </ul>
-  </section>
-
-  <!-- HONORS -->
-  <section id="honors">
-    <h2>Honors &amp; Awards</h2>
-    <ul class="honor-list">
-      <li><span>2nd Runners-up &amp; Campus Winner among 1,500+ teams for an EV battery algorithm at the Ohm Challenge, Bajaj Auto Technology Limited</span><span class="honor-year">Apr 2024</span></li>
-      <li><span>Semi-finalist, POC round qualifier at the 6th Techgium Competition (L&amp;T Technology Services) for an active torque-vectoring system using predictive error-based control</span><span class="honor-year">Apr 2023</span></li>
-      <li><span>Winner, G20 Elocution Competition — NIT Rourkela &amp; Eastern Zone G20 Committee, for a speech on achieving global sustainability goals</span><span class="honor-year">Apr 2023</span></li>
-      <li><span>National Runners-up, ASME Hybrid Human Powered Vehicle Challenge (EFx 2023) — Critical Design Report presentation, Team BlueStreak 10.0</span><span class="honor-year">Mar 2023</span></li>
-      <li><span>National Runners-up among 100+ teams at DecodEV (WUElev8, IIITD &amp; TelioEV) for a smart AI-based thermal-management system to reduce EV fires</span><span class="honor-year">Sep 2022</span></li>
-      <li><span>Semi-finalist, national-level Flipkart Grid warehouse robotics competition, for multi-agent warehouse planning robots</span><span class="honor-year">Aug 2022</span></li>
-      <li><span>World rank 2nd (CDR Presentation) &amp; World rank 3rd (Innovation Challenge) at ASME eHPVC, Team BlueStreak 9.0</span><span class="honor-year">Mar 2022</span></li>
-      <li><span>International 2nd Runners-up, Agribot theme, e-Yantra Robotics Competition (IIT Bombay &amp; MHRD) — as team lead, Team AB1214</span><span class="honor-year">Mar 2022</span></li>
-    </ul>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2>Skills</h2>
-
-    <div class="skill-group">
-      <div class="skill-label">Programming Languages</div>
-      <div class="chip-row">
-        <span class="chip">Python</span><span class="chip">MATLAB</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">HTML/CSS</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <div class="skill-label">Tools &amp; Frameworks</div>
-      <div class="chip-row">
-        <span class="chip">ROS2</span><span class="chip">ROS1</span><span class="chip">Gazebo</span><span class="chip">Webots</span><span class="chip">Simulink</span><span class="chip">Gurobi Optimizer</span><span class="chip">Ansys</span><span class="chip">SolidWorks</span><span class="chip">AutoCAD</span><span class="chip">DuctSizer</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <div class="skill-label">Operating Systems</div>
-      <div class="chip-row">
-        <span class="chip">Linux</span><span class="chip">Windows</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <div class="skill-label">Extracurricular</div>
-      <div class="chip-row">
-        <span class="chip">Fine Arts</span><span class="chip">Public Speaking</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEADERSHIP -->
-  <section id="leadership">
-    <h2>Leadership &amp; Volunteering</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Vice President</h3>
-          <div class="entry-org">American Society of Mechanical Engineers (ASME), NIT Rourkela Chapter</div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Student Mentor</h3>
+            <div class="entry-org">Institute Counselling Services, NIT Rourkela</div>
+          </div>
+          <div class="entry-date">Aug 2022 &ndash; Jul 2023</div>
         </div>
-        <div class="entry-date">May 2022 – Apr 2023</div>
+        <ul>
+          <li>Mentored around 10 first-year students on course choices, study strategies, and adapting to the academic workload.</li>
+          <li>Supported mentees with well-being and socio-cultural adjustment, connecting them to professional support resources when needed.</li>
+        </ul>
       </div>
-      <ul>
-        <li>Led a team of 50+ students from interdisciplinary branches and organized two national-level events.</li>
-        <li>Chapter received the ASME India Outstanding Community Engagement Award during my tenure.</li>
-      </ul>
-    </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Student Mentor</h3>
-          <div class="entry-org">Institute Counselling Services, NIT Rourkela</div>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Treasurer</h3>
+            <div class="entry-org">Entrepreneurship Cell, NIT Rourkela</div>
+          </div>
+          <div class="entry-date">Aug 2022 &ndash; Jul 2023</div>
         </div>
-        <div class="entry-date">Aug 2022 – Jul 2023</div>
+        <ul>
+          <li>Coordinated funding for club events, including the National Entrepreneurship Summit (NES).</li>
+          <li>Managed budgeting, sponsorship outreach (INR 5L+), and expense tracking, ensuring transparent use of funds.</li>
+        </ul>
       </div>
-      <ul>
-        <li>Mentored around 10 first-year students on course choices, study strategies, and adapting to the academic workload.</li>
-        <li>Supported mentees with well-being and socio-cultural adjustment, connecting them to professional support resources when needed.</li>
-      </ul>
-    </div>
+    </section>
 
-    <div class="entry">
-      <div class="entry-head">
-        <div>
-          <h3>Treasurer</h3>
-          <div class="entry-org">Entrepreneurship Cell, NIT Rourkela</div>
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-box">
+        <p>Always happy to talk robotics, optimization, or possible collaborations. Reach out through any of these.</p>
+        <div class="links-row">
+          <a class="btn" href="mailto:anishamo@umich.edu">anishamo@umich.edu</a>
+          <a class="btn" href="https://www.linkedin.com/in/anisha-mohapatra-8ba264178/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Anishamohapatra6" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=YCLjNKQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="btn" href="ORCID_URL_HERE" target="_blank" rel="noopener">ORCID</a>
+          <a class="btn" href="https://drive.google.com/file/d/1Q543Lmm98hRbZMc6AR31wTfy4EZcZ37Z/view?usp=sharing" target="_blank" rel="noopener">CV (PDF)</a>
         </div>
-        <div class="entry-date">Aug 2022 – Jul 2023</div>
       </div>
-      <ul>
-        <li>Coordinated funding for club events, including the National Entrepreneurship Summit (NES).</li>
-        <li>Managed budgeting, sponsorship outreach (INR 5L+), and expense tracking, ensuring transparent use of funds.</li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="contact-box">
-      <p style="margin-bottom:1.1rem;">Always happy to talk robotics, optimization, or possible collaborations — reach out through any of these.</p>
-      <div class="links-row">
-        <a href="mailto:anishamo@umich.edu">anishamo@umich.edu</a>
-        <a href="https://www.linkedin.com/in/anisha-mohapatra-8ba264178/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/Anishamohapatra6" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://drive.google.com/file/d/1sCm9ns2xbS00eegsw1lNeydwAz0iNJ-Q/view?usp=sharing" target="_blank" rel="noopener">CV (PDF)</a>
-      </div>
-    </div>
-  </section>
+  </div>
 
 </main>
 
-<footer>© 2026 Anisha Mohapatra.</footer>
+<footer>&copy; 2026 Anisha Mohapatra. Last updated November 2026.</footer>
 
 <script>
-  // Highlight the nav link for whichever section is currently in view.
   (function(){
-    var links = Array.from(document.querySelectorAll('#nav-links a'));
-    var sections = links
-      .map(function(link){ return document.querySelector(link.getAttribute('href')); })
-      .filter(Boolean);
+    var TABS = ['home', 'experience', 'more'];
+    var ALIAS = {
+      about:'home', news:'home', publications:'home',
+      research:'experience',
+      education:'more', honors:'more', skills:'more', leadership:'more', contact:'more'
+    };
+    var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    var panels = {};
+    TABS.forEach(function(id){ panels[id] = document.getElementById('tab-' + id); });
 
-    if (!('IntersectionObserver' in window) || sections.length === 0) return;
+    function resolve(hash){
+      var h = (hash || '').replace('#', '');
+      if (TABS.indexOf(h) > -1) return { tab: h, target: null };
+      if (ALIAS[h]) return { tab: ALIAS[h], target: h };
+      return { tab: 'home', target: null };
+    }
 
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (!entry.isIntersecting) return;
-        var id = entry.target.getAttribute('id');
-        links.forEach(function(link){
-          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-        });
+    function show(tab, target, push){
+      TABS.forEach(function(id){
+        var on = id === tab;
+        panels[id].classList.toggle('active', on);
+        panels[id].hidden = !on;
       });
-    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+      tabButtons.forEach(function(btn){
+        btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === tab ? 'true' : 'false');
+      });
+      var hash = '#' + (target || tab);
+      if (push && location.hash !== hash){
+        try { history.pushState(null, '', hash); } catch(e){ location.hash = hash; }
+      }
+      if (target && document.getElementById(target)){
+        document.getElementById(target).scrollIntoView();
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
 
-    sections.forEach(function(section){ observer.observe(section); });
+    // tab buttons and brand link
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function(el){
+      el.addEventListener('click', function(ev){
+        ev.preventDefault();
+        show(el.getAttribute('data-tab'), null, true);
+      });
+    });
+
+    // keyboard: arrow keys move between tabs
+    tabButtons.forEach(function(btn, i){
+      btn.addEventListener('keydown', function(ev){
+        var next = null;
+        if (ev.key === 'ArrowRight') next = tabButtons[(i + 1) % tabButtons.length];
+        if (ev.key === 'ArrowLeft') next = tabButtons[(i - 1 + tabButtons.length) % tabButtons.length];
+        if (next){ ev.preventDefault(); next.focus(); next.click(); }
+      });
+    });
+
+    // jump chips inside a tab
+    Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function(el){
+      el.addEventListener('click', function(){
+        var t = document.getElementById(el.getAttribute('data-jump'));
+        if (t) t.scrollIntoView({ behavior:'smooth' });
+      });
+    });
+
+    // back and forward buttons
+    window.addEventListener('popstate', function(){
+      var r = resolve(location.hash);
+      show(r.tab, r.target, false);
+    });
+
+    // initial tab from the URL hash
+    var start = resolve(location.hash);
+    show(start.tab, start.target, false);
+
+    // hide profile links that still hold a placeholder, so no broken link is ever shown
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$="_URL_HERE"]'), function(a){ a.style.display = 'none'; });
+
+    // news box: hide the scroll hint once the reader reaches the bottom
+    var nb = document.getElementById('news-box'), nh = document.getElementById('news-hint');
+    function checkNews(){ nh.classList.toggle('hidden', nb.scrollTop + nb.clientHeight >= nb.scrollHeight - 4); }
+    nb.addEventListener('scroll', checkNews);
+    checkNews();
   })();
 </script>
 
